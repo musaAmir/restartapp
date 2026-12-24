@@ -6,6 +6,8 @@ Quit and reopen any running app directly from Alfred.
 
 Download `Restart.app.alfredworkflow` from [the latest release](https://github.com/musaAmir/restartapp/releases/latest) and open it. Workflows need Alfred's Powerpack.
 
+> Version 1.0.0, the one you can download today, still closes apps by force, so save your work first. What is described below is in the next version. To use it now, run `./build.sh` and open the file it makes.
+
 ## Usage
 
 1. Open Alfred and type `re` followed by a part of the app's name
