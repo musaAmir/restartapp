@@ -1,0 +1,24 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: plutil -lint info.plist
+      - run: node --test tests/unit.test.js
+      - run: node --test tests/mac.test.js
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Restart App
+          path: Restart App.alfredworkflow
